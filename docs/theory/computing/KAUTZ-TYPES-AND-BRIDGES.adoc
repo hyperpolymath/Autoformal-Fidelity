@@ -109,7 +109,8 @@ Annotate each crossing between neural and symbolic parts with:
 . *control*: which part called which (what Kautz's notation records);
 . *cargo*: a translation, a judgement, or a new premise;
 . *warrant*: proved, checked against the source, or accepted on a model's
-  judgement;
+  judgement, and _when_. A source can be genuine and out of date, so a
+  warrant needs a date as well as an origin (Jonathan, 2026-12-31);
 . *trace*: whether the final answer names it, so that withdrawing it withdraws
   exactly the conclusions that rest on it.
 
