@@ -1,0 +1,106 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// Copyright (c) Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
+= Kautz types and proof-time bridges: a provisional note (2026-12-31)
+:toc: left
+
+*Status: provisional speculation about a paper whose full text we have not
+read.* It proves nothing, and no rung of
+link:../mathematics/PROOF-LADDERS.adoc[the proof ladders] depends on it.
+
+The question and the central conjecture (that the design is an
+ill-specified Kautz type, and that making the type explicit may allow a
+refinement) are Jonathan D.A. Jewell's, 2026-12-31. An AI assistant drafted
+the text and the links to the ladders.
+
+== The paper, and what we have read of it
+
+Sun et al., "Let Solvers Reason and Models Understand:
+Proof-Obligation-Guided Bridging" (POGB),
+https://arxiv.org/abs/2612.22994[arXiv:2612.22994].
+
+We read the abstract and short search extracts. On 2026-12-31 the full text
+could not be opened, because of a request limit on our side of the fetch.
+From the abstract:
+
+* a language model translates a problem into logic, and a grounding table
+  records what each formal element meant in the source text;
+* when the solver meets an obligation it cannot discharge, the method finds
+  candidate _bridges_, and a language model judges them against the table;
+* the solver keeps control of the logical reasoning, and the authors report
+  a soundness proof.
+
+Not known to us: what the soundness theorem assumes, whether accepted
+bridges are reported with the answer, what the limitations section says, and
+whether the authors place their work in Kautz's taxonomy.
+
+== Kautz's six types
+
+Henry Kautz set out six ways to combine neural and symbolic parts in his
+AAAI 2020 lecture, "The Third AI Summer". Two matter here:
+
+* *Type 2, `Symbolic[Neuro]`*: a symbolic system is in charge and calls a
+  neural part as a subroutine.
+* *Type 3, `Neuro | Symbolic`*: a neural part turns the input into symbols,
+  and a symbolic system reasons over them.
+
+Authors who use the taxonomy do not all number or read the types alike, so
+the notation matters more than the number.
+
+== Conjecture
+
+Read from the abstract, POGB starts as `Neuro | Symbolic` (translate, then
+solve) and becomes `Symbolic[Neuro]` whenever the solver is stuck and asks
+for a bridge to be judged. It is one type nested in another.
+
+*Conjecture: the design is an ill-specified Kautz type.* The two neural
+calls do different jobs. The first supplies the statements. The second
+licenses a new premise in the middle of a proof. "The solver reasons, the
+model understands" does not separate them. It is true of the inference
+steps, and silent about where the premises came from.
+
+The taxonomy shares the gap. It says which part calls which. It does not say
+what crosses the boundary, or on what warrant.
+
+*What would refute this:* the paper names its type and separates the two
+calls, or its soundness theorem takes the truth of each accepted bridge as a
+stated assumption and the system reports those bridges with the answer.
+
+== Why it matters for fidelity
+
+These are readings of existing rungs, not new theorems.
+
+* A bridge the source does not state is a candidate _addition_. By A-2, a
+  round trip can pass while the artefact holds an element with no fibre, so
+  a round trip over the original statements need not reveal it.
+* A bridge judged by a model is a claim about meaning. By C-1, structural
+  checks do not certify meaning. By C-3, a round trip moves trust from one
+  direction to the other and creates none.
+* So an accepted bridge is a warrant, not knowledge, as in pre-registered
+  statement 3. An answer that rests on it should say so, as in statement 4.
+
+== A possible refinement
+
+Annotate each crossing between the neural and symbolic parts with:
+
+. *control*: which part called which (all that Kautz's notation records);
+. *cargo*: a statement, a judgement, or a premise;
+. *warrant*: proved, checked against the source, or accepted on a model's
+  judgement;
+. *trace*: whether the final answer names it, so that withdrawing it
+  withdraws exactly the conclusions that rest on it.
+
+On this reading POGB's two calls have different cargo, and only the second
+adds a premise during the proof.
+
+A small experiment would test whether the annotation earns its place: plant
+plausible but false bridges, and count how often the final answer changes
+without the answer naming the bridge. If that never happens, `trace` adds
+nothing.
+
+== Blocked on
+
+. Reading the full paper, above all the soundness theorem, the limitations
+  and the related work.
+. Reading Kautz's own account, and the later refinements of his taxonomy.
+  The annotation above may already exist; no novelty is claimed.
+. Then confirming, correcting or withdrawing this note.
