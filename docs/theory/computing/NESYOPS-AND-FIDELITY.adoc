@@ -14,8 +14,8 @@ Luis C. Lamb, "Agentic Neurosymbolic AI in Industry: A NeSyOps Methodology for
 Safe AI Deployment", https://arxiv.org/abs/2612.29823[arXiv:2612.29823],
 18 December 2026.
 
-The paper is public. We could not open its full text on 2026-12-31, because of
-limits on our side. We have read its abstract, and the slides of a talk Lamb
+The paper is public. It has not been read through for this note: the drafting
+assistant could not open the full text on 2026-12-31. We have read its abstract, and the slides of a talk Lamb
 gave on the same method in September 2026
 (https://elliit.se/wp-content/uploads/2026/09/4-LCLamb-NeurosymbolicIndustryHalmstadSep22-2026.pdf[slides]).
 What follows about the method comes from the slides. The paper may differ.
@@ -52,7 +52,8 @@ account of what particular checks of that translation do and do not establish:
 The abstract, the slides and the RAIL paper do not mention Kautz. They place systems
 on four scales instead, the RAIL principles: reasoning, assurances, interfacing
 and learning (https://arxiv.org/abs/2608.04285[arXiv:2608.04285], with Lamb
-among the authors). Whether the paper itself mentions Kautz is not known to us.
+among the authors). A text
+search of the paper by Jonathan on 2026-12-31 found no mention of him either.
 
 Our reading, open to correction: the checking path is `Neuro | Symbolic`. A
 model proposes, the proposal is translated, and a solver decides.
@@ -76,7 +77,7 @@ rules without review, or already records the warrant of each rule.
 
 == Still to do
 
-. Read the paper: whether it uses Kautz's scheme, who performs stage 4, and
+. Read the paper: who performs stage 4, and
   how it proposes to check that translation.
 . Read the work the slides cite on verified formalisation: An et al., "A
   Neurosymbolic Approach to Natural Language Formalization and Verification"
