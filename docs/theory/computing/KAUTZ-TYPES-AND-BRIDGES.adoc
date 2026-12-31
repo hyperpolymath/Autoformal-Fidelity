@@ -1,0 +1,153 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// Copyright (c) Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
+= Kautz types and proof-time bridges: first notes (2026-12-31)
+:toc: left
+
+*Status: provisional.* This note proves nothing, and no rung of
+link:../mathematics/PROOF-LADDERS.adoc[the proof ladders] depends on it.
+It keeps apart what is settled, what the paper says, and what we are only
+suggesting.
+
+== How this came about
+
+We heard of a new paper and speculated about its design before we could open
+it. Jonathan D.A. Jewell's conjecture, from 2026-12-31, was that the design
+is an ill-specified Kautz type, and that making the type explicit might allow
+a refinement. The first commit of this note records that, from the abstract
+alone. The full text was read later the same day, and this version reports how
+the conjecture fared. An AI assistant drafted the text and made the links to
+the ladders.
+
+The paper is Sun et al., "Let Solvers Reason and Models Understand:
+Proof-Obligation-Guided Bridging" (POGB),
+https://arxiv.org/abs/2612.22994[arXiv:2612.22994], version 1.
+
+== What we take to be settled
+
+Ordinary logic, or already proved in this repository:
+
+. A valid derivation shows that its conclusion follows from its premises. It
+  does not show that the premises are true.
+. A proof that uses an added premise is a proof from the original premises
+  _plus_ that one. If the conclusion needs the addition, the original text
+  alone was not shown to entail it.
+. That a judge accepted a premise is a fact about the judge. It is evidence
+  for the premise, and not a proof of it.
+. A round trip can pass while the artefact holds something with no source
+  (rung A-2). Structural checks do not certify meaning (rung C-1).
+
+None of this counts against adding premises. People do it constantly, and
+much ordinary reasoning needs it. It says only that the addition should stay
+visible.
+
+== What the paper does
+
+A language model translates the problem into first-order logic and fills in a
+grounding table: the type and the original wording of each formal element. A
+solver then searches for a proof. When it is stuck, the search builds
+candidate _bridges_, each an implication from one or two known literals to the
+stuck goal. A similarity model ranks them, an entailment model filters them,
+and a language model, the _Gate_, accepts or rejects what is left. The solver
+must still discharge whatever each bridge depends on.
+
+Points that bear on fidelity:
+
+* *The soundness theorem is conditional, and says so.* Theorem 1 states that a
+  successful search returns a bridge set under which the solver proves the
+  goal, with every bridge accepted by the Gate. It does not claim that the
+  bridges are true or that the translation is faithful. The introduction says
+  that such guarantees cover the formal representation and not the original
+  text, and the conclusion says that the method depends on the Gate's
+  reliability.
+* *The bridges are available.* The search returns the set it used. The final
+  decision, as defined, is one of four labels and does not include that set.
+* *The two model calls get opposite instructions.* The translation prompt
+  forbids adding background knowledge. The Gate prompt allows
+  well-established common sense.
+* *The Gate can be wrong, and the authors show it.* In their example it
+  accepts that someone who loves nature and supports conservation cares about
+  the environment. That is plausible, but not an entailment, and it turns an
+  "unknown" into a definite answer. They attribute 8.11% of the failures they
+  audited (one model, one dataset) to this cause.
+* *The headline accuracy includes a fallback* to ordinary chain-of-thought
+  when no proof is found. The authors report the proof-only results
+  separately.
+
+== Kautz's types
+
+Henry Kautz described six ways to combine neural and symbolic parts ("The
+Third AI Summer", AAAI 2020 lecture; AI Magazine, 2022). We know them through
+later surveys, whose numbering and readings vary, so the notation matters more
+than the number. Two matter here:
+
+* `Neuro | Symbolic` (usually type 3): a neural part turns the input into
+  symbols, and a symbolic system reasons over them.
+* `Symbolic[Neuro]` (usually type 2): a symbolic system is in charge and calls
+  a neural part as a subroutine.
+
+== How the conjecture fared
+
+*Supported: the type is not stated.* The paper does not cite Kautz or place
+itself in his scheme. On our reading it is a composite: `Neuro | Symbolic` for
+the translation, `Symbolic[Neuro]` for each bridge, and a purely neural
+fallback when the proof search fails.
+
+*Not supported: that the design is loosely specified in general.* The roles of
+model and solver are separated explicitly, the interface between them is
+defined, and the algorithms are given. "Ill-specified" is too strong for that.
+
+*What remains.* The unmarked part is the _warrant_ of what crosses the
+boundary. Once accepted, a bridge sits beside the original premises, and the
+final label does not say that it rests on one. Kautz's scheme would not show
+this either. It records which part calls which, and not what is passed or on
+what authority.
+
+== A possible refinement
+
+Annotate each crossing between neural and symbolic parts with:
+
+. *control*: which part called which (what Kautz's notation records);
+. *cargo*: a translation, a judgement, or a new premise;
+. *warrant*: proved, checked against the source, or accepted on a model's
+  judgement, and _when_. A source can be genuine and out of date, so a
+  warrant needs a date as well as an origin (Jonathan, 2026-12-31);
+. *trace*: whether the final answer names it, so that withdrawing it withdraws
+  exactly the conclusions that rest on it.
+
+[cols="2,2,2,3",options="header"]
+|===
+| Crossing in POGB | Control | Cargo | Warrant
+| Translation | `Neuro \| Symbolic` | premises, types, wording | model's translation
+| Bridge | `Symbolic[Neuro]` | a new premise | model's judgement, common sense allowed
+| Residual obligation | symbolic only | a proof | solver, relative to the premises and bridges
+| Fallback | neural only | the answer itself | model's reasoning
+|===
+
+The smallest change this suggests is to report the label together with the
+bridge set, for example "entailed, given these two bridges", and to mark
+fallback answers as unproved. The method already computes what is needed.
+
+In this repository's terms, an accepted bridge is a warrant and not knowledge
+(pre-registered statement 3), and an answer should name the bridges it rests
+on (statement 4).
+
+== A test
+
+The published failure audit starts from wrong or unproved answers. A false
+bridge that happens to lead to the right label would not appear in it. So:
+
+. collect every bridge accepted in _successful_ proofs;
+. have people judge, without seeing the label, whether each is entailed by the
+  source, true by common sense, or neither;
+. count the correct answers that rest on a bridge in the third group.
+
+If that count is about zero, the annotation adds little here, and this
+suggestion should be withdrawn.
+
+== Still to do
+
+. Read Kautz's own account and the later refinements of his scheme. The
+  annotation above may already exist, and no novelty is claimed.
+. Read the authors' code when it is released. It may already report the
+  bridges.
+. Confirm, correct or withdraw this note.

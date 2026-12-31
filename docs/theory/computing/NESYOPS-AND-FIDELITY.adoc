@@ -1,0 +1,85 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// Copyright (c) Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
+= NeSyOps and the fidelity question: first notes (2026-12-31)
+:toc: left
+
+*Status: provisional, written before reading the paper.* This note proves
+nothing and nothing depends on it. It is a companion to
+link:KAUTZ-TYPES-AND-BRIDGES.adoc[Kautz types and proof-time bridges].
+Jonathan D.A. Jewell asked for the comparison. An AI assistant drafted it.
+
+== The paper, and what we have read
+
+Luis C. Lamb, "Agentic Neurosymbolic AI in Industry: A NeSyOps Methodology for
+Safe AI Deployment", https://arxiv.org/abs/2612.29823[arXiv:2612.29823],
+18 December 2026.
+
+The paper is public. It has not been read through for this note: the drafting
+assistant could not open the full text on 2026-12-31. We have read its abstract, and the slides of a talk Lamb
+gave on the same method in September 2026
+(https://elliit.se/wp-content/uploads/2026/09/4-LCLamb-NeurosymbolicIndustryHalmstadSep22-2026.pdf[slides]).
+What follows about the method comes from the slides. The paper may differ.
+
+== The method, from the slides
+
+NeSyOps adds formal verification as a stage in existing pipelines for deploying
+AI agents. It has six stages: classify the risk; encode the rules, held
+separately from the agent; scope the model, which proposes actions but decides
+nothing; formalise the proposal; verify it with a solver; deploy and monitor. A
+case the rules do not cover is flagged, and added to the rule file rather than
+patched into the prompt.
+
+== The fidelity gap is already on the author's list
+
+The slides name three open problems:
+
+. the translation at stage 4 must itself be checked;
+. the guarantees cover only what stage 2 encodes;
+. there is no principled rule yet for how much to formalise for a given risk.
+
+The first is the question this repository studies. So the gap is not something
+we noticed and the author missed. What this repository can offer is a precise
+account of what particular checks of that translation do and do not establish:
+
+* a passing round trip rules out collapses but can miss additions (rungs A-1
+  and A-2);
+* round trip and coverage together still do not certify meaning (rung C-1);
+* a round trip moves trust from one direction of translation to the other, and
+  creates none (rung C-3).
+
+== Kautz's types
+
+The abstract, the slides and the RAIL paper do not mention Kautz. They place systems
+on four scales instead, the RAIL principles: reasoning, assurances, interfacing
+and learning (https://arxiv.org/abs/2608.04285[arXiv:2608.04285], with Lamb
+among the authors). A text
+search of the paper by Jonathan on 2026-12-31 found no mention of him either.
+
+Our reading, open to correction: the checking path is `Neuro | Symbolic`. A
+model proposes, the proposal is translated, and a solver decides.
+
+== A contrast worth testing
+
+Both methods must do something when the formal side runs out of information.
+
+[cols="2,3,3",options="header"]
+|===
+| | POGB | NeSyOps (from the slides)
+| When a needed rule is missing | search for a bridge during the proof | flag the case as not covered
+| Who admits the new rule | a model's judgement | the maintained rule base, which experts edit
+| What it favours | answering more questions | keeping the source of each rule clear
+|===
+
+If that holds in the paper, the two sit at different points of one trade-off,
+and the `warrant` and `trace` annotations suggested in the companion note
+describe the difference. *What would refute this:* the paper lets a model admit
+rules without review, or already records the warrant of each rule.
+
+== Still to do
+
+. Read the paper: who performs stage 4, and
+  how it proposes to check that translation.
+. Read the work the slides cite on verified formalisation: An et al., "A
+  Neurosymbolic Approach to Natural Language Formalization and Verification"
+  (CAV 2026).
+. Then confirm, correct or withdraw this note.

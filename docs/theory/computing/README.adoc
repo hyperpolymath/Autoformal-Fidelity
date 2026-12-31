@@ -1,3 +1,8 @@
 // SPDX-License-Identifier: CC-BY-SA-4.0
 // Copyright (c) Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
 = Computing Theory
+
+* link:KAUTZ-TYPES-AND-BRIDGES.adoc[Kautz types and proof-time bridges]: a
+  provisional note on neuro-symbolic pipelines that add premises during a proof.
+* link:NESYOPS-AND-FIDELITY.adoc[NeSyOps and the fidelity question]: a
+  provisional note on checking the translation stage of a verified pipeline.
